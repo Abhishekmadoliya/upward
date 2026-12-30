@@ -1,0 +1,90 @@
+# Node & Package Manager
+node_modules/
+.pnpm-store/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Monorepo & Build Caches
+.turbo/
+.cache/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# Build Outputs
+dist/
+build/
+.next/
+out/
+.vercel/
+.netlify/
+storybook-static/
+
+# Expo / React Native / Mobile Binaries
+.expo/
+.expo-shared/
+web-build/
+expo-env.d.ts
+*.jsbundle
+*.hbc
+*.apk
+*.aab
+*.ipa
+*.orig.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment Files (keep .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Local Auth / Secret Caches & Signing Keys
+.clerk/
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+*.cert
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# Test & Coverage Artifacts
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+
+# Temp & Accidental Stray Files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+/pnpm
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.user

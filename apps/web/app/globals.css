@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 160 14% 97%;          /* #F6F8F7 - Quiet studio neutral */
+    --foreground: 163 28% 10%;          /* #12201C - Ink */
+    --card: 0 0% 100%;                  /* #FFFFFF - Card surface */
+    --card-foreground: 163 28% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 163 28% 10%;
+
+    /* Brand Primary (Teal #0D8075 & Teal Tint) */
+    --primary: 174 82% 28%;             /* #0D8075 */
+    --primary-foreground: 0 0% 100%;
+    --accent: 168 38% 94%;              /* #E9F4F2 - Teal tint */
+    --accent-foreground: 174 82% 22%;
+
+    /* Secondary & Muted */
+    --secondary: 160 16% 94%;           /* #ECF1EF */
+    --secondary-foreground: 163 28% 10%;
+    --muted: 156 12% 95%;
+    --muted-foreground: 161 8% 40%;     /* #5E6D68 - Muted */
+
+    /* Semantic Status */
+    --coral: 25 95% 53%;                /* #F97316 - Alerts & attention */
+    --coral-foreground: 0 0% 100%;
+    --info: 214 50% 56%;                /* #5687C7 - Information */
+    --info-foreground: 0 0% 100%;
+    --success: 155 76% 36%;             /* #16A36A - On track, completed */
+    --success-foreground: 0 0% 100%;
+    --warning: 34 69% 52%;              /* #D99032 - Slipping, check-in due */
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 65% 60%;           /* #DC5555 - Danger, missed, overdue */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Sidebar (Deep Forest Green #10251F) */
+    --sidebar: 163 40% 10%;             /* #10251F */
+    --sidebar-foreground: 150 14% 96%;
+    --sidebar-muted: 161 10% 65%;
+    --sidebar-accent: 175 77% 26%;      /* #0F766E */
+    --sidebar-border: 163 20% 18%;
+
+    /* Borders & Inputs */
+    --border: 160 12% 88%;              /* #DCE3E0 - Hairline neutral */
+    --input: 160 12% 86%;
+    --ring: 175 77% 26%;
+
+    /* Border Radius (controlled via --radius; set 0px for sharp geometry) */
+    --radius: 5px;
+  }
+
+  .dark {
+    --background: 163 28% 7%;
+    --foreground: 150 14% 96%;
+    --card: 163 24% 11%;
+    --card-foreground: 150 14% 96%;
+    --popover: 163 24% 11%;
+    --popover-foreground: 150 14% 96%;
+
+    --primary: 173 70% 38%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 175 40% 18%;
+    --accent-foreground: 168 50% 88%;
+
+    --secondary: 163 20% 16%;
+    --secondary-foreground: 150 14% 96%;
+    --muted: 163 20% 16%;
+    --muted-foreground: 160 10% 64%;
+
+    --coral: 25 95% 56%;
+    --coral-foreground: 0 0% 100%;
+    --info: 214 55% 62%;
+    --info-foreground: 0 0% 100%;
+    --success: 155 65% 44%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 90% 48%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --sidebar: 163 30% 6%;
+    --sidebar-foreground: 150 14% 96%;
+    --sidebar-muted: 161 10% 60%;
+    --sidebar-accent: 173 70% 38%;
+    --sidebar-border: 163 20% 14%;
+
+    --border: 163 18% 19%;
+    --input: 163 18% 19%;
+    --ring: 173 70% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+}
+
+/* Fluid calorie tank animations (compositor-only, respects reduced motion) */
+@keyframes upward-wave-scroll-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes upward-wave-scroll-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes upward-liquid-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 8%, 0) scale(1.06);
+  }
+}
+
+@keyframes upward-liquid-drift-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 8%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5%, -6%, 0) scale(0.98);
+  }
+}
+
+@keyframes upward-shimmer-band {
+  from {
+    transform: translate3d(-25%, 0, 0) skewX(-14deg);
+  }
+  to {
+    transform: translate3d(25%, 0, 0) skewX(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .upward-wave-front {
+    animation: upward-wave-scroll-down 7.5s linear infinite;
+  }
+  .upward-wave-mid {
+    animation: upward-wave-scroll-up 10.5s linear infinite;
+  }
+  .upward-wave-back {
+    animation: upward-wave-scroll-down 14s linear infinite;
+  }
+  .upward-liquid-caustic-a {
+    animation: upward-liquid-drift-a 12s ease-in-out infinite;
+  }
+  .upward-liquid-caustic-b {
+    animation: upward-liquid-drift-b 16s ease-in-out infinite;
+  }
+  .upward-liquid-shimmer {
+    animation: upward-shimmer-band 11s ease-in-out infinite alternate;
+  }
+}
+
+.upward-fluid-paused .upward-wave-front,
+.upward-fluid-paused .upward-wave-mid,
+.upward-fluid-paused .upward-wave-back,
+.upward-fluid-paused .upward-liquid-caustic-a,
+.upward-fluid-paused .upward-liquid-caustic-b,
+.upward-fluid-paused .upward-liquid-shimmer {
+  animation-play-state: paused;
+}

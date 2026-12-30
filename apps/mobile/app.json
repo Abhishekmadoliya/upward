@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Upward",
+    "slug": "fitpro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "fitpro",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1C16"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fitpro.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Upward uses your camera to scan food barcodes and capture progress photos.",
+        "NSPhotoLibraryUsageDescription": "Upward accesses your photo library to upload private progress photos and share media with your coach.",
+        "NSMicrophoneUsageDescription": "Upward uses your microphone to record voice notes for your coach."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B1C16"
+      },
+      "package": "com.fitpro.app",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO",
+        "VIBRATE",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Upward to scan food barcodes and take progress photos."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Upward to pick progress photos from your gallery."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Upward to record voice notes for your coach."
+        }
+      ],
+      "expo-video"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
